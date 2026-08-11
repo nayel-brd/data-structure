@@ -8,6 +8,7 @@ BEGIN
     read(n)
 
     write("Enter the elments of the first set: ")
+    // Read the elements of the first set
     FOR i FROM 0 TO n-1 STEP 1  DO
         read(array1[i])
     END_FOR
@@ -16,12 +17,12 @@ BEGIN
     read(m)
 
     write("Enter the elments of the second set: ")
+    // Read the elements of the second set
     FOR i FROM 0 TO m-1 STEP 1  DO
         read(array2[i])
     END_FOR
 
     sum = 0
-
     FOR i FROM 0 TO n-1 STEP 1  DO
         found = FALSE
         FOR y FROM 0 TO m-1 STEP 1  DO
@@ -33,6 +34,20 @@ BEGIN
             sum += array1[i]
         END_IF
     END_FOR
+
+    FOR i FROM 0 TO m-1 STEP 1 DO
+    found = FALSE
+
+    FOR y FROM 0 TO n-1 STEP 1 DO
+        IF (array2[i] = array1[y]) THEN
+            found = TRUE
+        END_IF
+    END_FOR
+
+    IF (found = FALSE) THEN
+        sum += array2[i]
+    END_IF
+END_FOR
 
     write("Sum = ",sum)
 

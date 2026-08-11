@@ -1,0 +1,47 @@
+PROCEDURE dot_product(v1, v2 : ARRAY OF REAL, size : INTEGER, VAR ps : REAL)
+VAR
+    i : INTEGER
+BEGIN
+// Calculate the dot product of two vectors
+    ps ← 0
+
+    FOR i ← 0 TO size - 1 DO
+        ps ← ps + (v1[i] * v2[i])
+    END_FOR
+END
+
+ALGORITHM DotProduct
+VAR
+    v1, v2 : ARRAY OF REAL
+    n, size, i, j : INTEGER
+    ps : REAL
+BEGIN
+    Write("Enter the number of pairs of vectors:")
+    Read(n)
+
+    FOR i ← 1 TO n DO
+
+        Write("Enter the size of the vectors:")
+        Read(size)
+
+        Write("Enter the elements of the first vector:")
+        FOR j ← 0 TO size - 1 DO
+            Read(v1[j])
+        END_FOR
+
+        Write("Enter the elements of the second vector:")
+        FOR j ← 0 TO size - 1 DO
+            Read(v2[j])
+        END_FOR
+
+        Call dot_product(v1, v2, size, ps)
+
+// Check if the vectors are orthogonal
+        IF (ps = 0) THEN
+            Write("The vectors are orthogonal.")
+        ELSE
+            Write("The vectors are not orthogonal.")
+        END_IF
+
+    END_FOR
+END
